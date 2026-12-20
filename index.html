@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Georgian Art</title>
+<meta name="description" content="One button, one random page from an archive of Georgian art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@500;800&family=Noto+Sans+Georgian:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oilcloth: #1a1816;   /* Pirosmani painted on black oilcloth */
+    --bone: #e9e2d3;
+    --muted: #a39a89;
+    --pomegranate: #b5362f;
+    --pomegranate-hi: #cf4a42;
+    --serif: "Noto Serif Georgian", Georgia, "Times New Roman", serif;
+    --sans: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--oilcloth);
+    color: var(--bone);
+    font-family: var(--sans);
+    line-height: 1.6;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+  }
+  main { width: 100%; max-width: 42rem; text-align: left; }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 11vw, 6rem);
+    line-height: 1.05;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  p { max-width: 34rem; margin: 0 0 2rem; color: var(--muted); font-size: 1.05rem; }
+  button {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--bone);
+    background: var(--pomegranate);
+    border: 0;
+    border-radius: 2px;
+    padding: 1rem 1.75rem;
+    cursor: pointer;
+    min-height: 3.25rem;
+  }
+  button:hover:not(:disabled) { background: var(--pomegranate-hi); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+  #status { margin: 1.25rem 0 0; min-height: 1.5rem; font-size: .95rem; color: var(--muted); }
+  #status.error { color: #e8a49f; }
+  footer { margin-top: 3.5rem; font-size: .85rem; color: var(--muted); }
+  footer ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+  footer a { color: var(--bone); }
+</style>
+</head>
+<body>
+<main>
+  <h1 lang="ka">ქართული ხელოვნება</h1>
+  <p>Georgian art, pulled from public archives. Press the button and you land on a random artist's page, where their works are shown.</p>
+
+  <button id="go" type="button" disabled>Open a random artist</button>
+  <div id="status" role="status" aria-live="polite">Loading archives…</div>
+
+  <noscript><p>This page needs JavaScript to pick a random page.</p></noscript>
+
+  <footer>
+    Archives included:
+    <ul id="archive-list"></ul>
+  </footer>
+</main>
+
+<script>
+(async () => {
+  const btn = document.getElementById('go');
+  const status = document.getElementById('status');
+  const list = document.getElementById('archive-list');
+
+  let archives = [];
+  try {
+    const res = await fetch('archives.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    archives = (await res.json()).archives.filter(a => a.paths && a.paths.length);
+    if (!archives.length) throw new Error('empty');
+  } catch (e) {
+    status.textContent = 'Could not load archives.json. If you opened this file directly, serve the folder instead (for example with: python3 -m http.server).';
+    status.classList.add('error');
+    return;
+  }
+
+  for (const a of archives) {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = a.baseUrl;
+    link.textContent = a.name;
+    link.rel = 'noopener';
+    li.append(link, ` (${a.paths.length} pages)`);
+    list.append(li);
+  }
+
+  const rand = n => {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return buf[0] % n;
+  };
+
+  // Every page across every archive has equal odds, so a big archive
+  // is picked more often than a small one.
+  const all = archives.flatMap(a => a.paths.map(p => a.baseUrl + p));
+
+  btn.disabled = false;
+  status.textContent = '';
+
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    status.textContent = 'Opening…';
+    window.location.assign(all[rand(all.length)]);
+  });
+
+  // Coming back via the browser's back button should re-enable the button.
+  window.addEventListener('pageshow', () => {
+    btn.disabled = false;
+    status.textContent = '';
+  });
+})();
+</script>
+</body>
+</html>
