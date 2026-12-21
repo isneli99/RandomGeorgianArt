@@ -9,25 +9,34 @@ Cutout images (jewelry, coins, artwork...) fade in and out in the background of 
    <script src="decor.js" defer></script>
    ```
 
-## Add an image
-Cutouts need a transparent background (PNG or WebP). From the repo root:
+## Add images
+Cutouts need a transparent background (PNG or WebP). From the repo root, run (on Windows use `py` instead of `python3`):
 
 ```
-python3 scripts/add_decor.py my-cutout.png --credit some-credit-id --kind coin \
-  --title "Name of the source photo" --author "Photographer" \
-  --source-url "https://link-to-the-original-page" \
-  --license "CC BY-SA 4.0" --license-url "https://creativecommons.org/licenses/by-sa/4.0/" \
-  --note "cut out, background removed"
+python3 scripts/add_decor.py
 ```
 
-The title/author/source/license options are only needed the first time you use a new
-`--credit` id. For more cutouts from a photo that is already credited, just give the id:
+It asks for the image file(s) and where the original photo came from. For a photo on
+**Wikimedia Commons**, paste the page address and it fills in the title, author, license and
+links itself, then shows you everything to confirm before saving. Several cutouts of the same
+photo share one credit automatically. It also refuses licenses that forbid derivatives
+(a cutout counts as one) and reminds you when a license is ShareAlike.
+
+Shortcuts, if you'd rather skip the questions:
 
 ```
-python3 scripts/add_decor.py another-ring.png --credit enamel-rings --kind jewelry
+python3 scripts/add_decor.py ring1.png ring2.png --commons "https://commons.wikimedia.org/wiki/File:..." --kind jewelry
 ```
 
-The script copies the image to `assets/decor/` and records it in `decor.json`.
+For a source that isn't on Commons, give the details yourself (or leave them out and it will ask):
+
+```
+python3 scripts/add_decor.py coin.png --title "Silver coin" --author "Jane Doe" \
+  --source-url "https://example.org/coin" --license "CC BY 4.0" \
+  --license-url "https://creativecommons.org/licenses/by/4.0/" --kind coin
+```
+
+Afterwards, upload `decor.json` and the new files in `assets/decor/` to GitHub and commit.
 (You can also edit `decor.json` by hand: `credits` lists sources, `items` lists images.)
 
 ## How credits work
