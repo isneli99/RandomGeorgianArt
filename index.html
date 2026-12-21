@@ -105,11 +105,20 @@
 
   for (const a of archives) {
     const li = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = a.baseUrl;
-    link.textContent = a.name;
-    link.rel = 'noopener';
-    li.append(link, ` (${a.paths.length} pages)`);
+    // An archive with a baseUrl links to that site; one without (a hand-picked
+    // list of full addresses) is shown as plain text.
+    if (a.baseUrl) {
+      const link = document.createElement('a');
+      link.href = a.baseUrl;
+      link.textContent = a.name;
+      link.rel = 'noopener';
+      li.append(link);
+    } else {
+      li.append(a.name);
+    }
+    if (a.names && a.names.length) li.append(': ' + a.names.join(', '));
+    const n = a.paths.length;
+    li.append(` (${n} ${n === 1 ? 'page' : 'pages'})`);
     list.append(li);
   }
 
@@ -121,7 +130,7 @@
 
   // Every page across every archive has equal odds, so a big archive
   // is picked more often than a small one.
-  const all = archives.flatMap(a => a.paths.map(p => a.baseUrl + p));
+  const all = archives.flatMap(a => a.paths.map(p => (a.baseUrl || '') + p));
 
   btn.disabled = false;
   status.textContent = '';
