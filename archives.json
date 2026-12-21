@@ -5866,6 +5866,13 @@
     "en/artist/artwork/999/series-paintings-for-fun",
     "en/artist/works/178"
    ]
+  },
+  {
+   "id": "artist-pages",
+   "name": "Artists' personal pages",
+   "baseUrl": "",
+   "names": ["Nika Japaridze"],
+   "paths": ["https://www.nickjaparidze.com/"]
   }
  ]
 }
