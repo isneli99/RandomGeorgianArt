@@ -121,6 +121,7 @@
 
   const weights = archives.map(baseWeightOf);
   const totalWeight = weights.reduce((sum, w) => sum + w, 0);
+  const totalPages = archives.reduce((sum, a) => sum + a.paths.length, 0);
 
   for (let i = 0; i < archives.length; i++) {
     const a = archives[i];
@@ -136,8 +137,9 @@
     }
     if (a.names && a.names.length) li.append(': ' + a.names.join(', '));
     const n = a.paths.length;
-    const pct = totalWeight > 0 ? ((weights[i] / totalWeight) * 100).toFixed(1) : '0.0';
-    li.append(` (${n} ${n === 1 ? 'page' : 'pages'}, ~${pct}% share)`);
+    const pageShare = totalPages > 0 ? ((n / totalPages) * 100).toFixed(1) : '0.0';
+    const pickChance = totalWeight > 0 ? ((weights[i] / totalWeight) * 100).toFixed(1) : '0.0';
+    li.append(` (${n} ${n === 1 ? 'page' : 'pages'}, ~${pageShare}% of total, ~${pickChance}% chance)`);
     list.append(li);
   }
 
