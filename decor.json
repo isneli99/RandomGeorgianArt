@@ -1,0 +1,21 @@
+{
+  "credits": [
+    {
+      "id": "enamel-rings",
+      "title": "Georgian enamel jewellery",
+      "author": "Ekkatterrinna",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georgian_enamel_jewellery.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "rings cut out, background removed"
+    }
+  ],
+  "items": [
+    { "src": "assets/decor/enamel-ring-red-green-ornate.png", "credit": "enamel-rings", "kind": "jewelry" },
+    { "src": "assets/decor/enamel-ring-red-mandala.png", "credit": "enamel-rings", "kind": "jewelry" },
+    { "src": "assets/decor/enamel-ring-multi-green.png", "credit": "enamel-rings", "kind": "jewelry" },
+    { "src": "assets/decor/enamel-ring-blue-square.png", "credit": "enamel-rings", "kind": "jewelry" },
+    { "src": "assets/decor/enamel-ring-tree-red.png", "credit": "enamel-rings", "kind": "jewelry" },
+    { "src": "assets/decor/enamel-ring-tree-blue.png", "credit": "enamel-rings", "kind": "jewelry" }
+  ]
+}
