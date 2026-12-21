@@ -80,11 +80,15 @@ def main():
     ap.add_argument("--dump", action="store_true", help="save the first artist page found, for debugging")
     args = ap.parse_args()
 
-    robots = urllib.robotparser.RobotFileParser(BASE + "robots.txt")
-    try:
-        robots.read()
-    except Exception:
-        robots = None
+    # Fetch robots.txt with our own User-Agent (urllib's built-in reader sends Python's
+    # default one, which some sites answer with 403, and it then treats that as "disallow all").
+    robots = None
+    r_status, r_text = fetch(BASE + "robots.txt")
+    if r_status == 200:
+        robots = urllib.robotparser.RobotFileParser()
+        robots.parse(r_text.splitlines())
+    else:
+        print(f"Note: robots.txt returned status {r_status}; continuing without it.")
 
     artworks = {}       # artwork id -> path
     artist_pages = {}   # artist id -> path (only used when an artist lists no artworks)
