@@ -7,21 +7,28 @@
 <meta name="description" content="One button, one random page from an archive of Georgian art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@500;800&family=Noto+Sans+Georgian:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: "Archy EDT";
+    src: url("fonts/ArchyEDT-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
-    --oilcloth: #1a1816;   /* Pirosmani painted on black oilcloth */
+    --bg: #331D27;
     --bone: #e9e2d3;
     --muted: #a39a89;
     --pomegranate: #b5362f;
     --pomegranate-hi: #cf4a42;
-    --serif: "Noto Serif Georgian", Georgia, "Times New Roman", serif;
+    --display: "Archy EDT", "Noto Sans Georgian", system-ui, sans-serif;
     --sans: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
-    background: var(--oilcloth);
+    background: var(--bg);
     color: var(--bone);
     font-family: var(--sans);
     line-height: 1.6;
@@ -31,8 +38,8 @@
   }
   main { width: 100%; max-width: 42rem; text-align: left; }
   h1 {
-    font-family: var(--serif);
-    font-weight: 800;
+    font-family: var(--display);
+    font-weight: 700;
     font-size: clamp(2.6rem, 11vw, 6rem);
     line-height: 1.05;
     margin: 0 0 1.5rem;
@@ -40,7 +47,7 @@
   }
   p { max-width: 34rem; margin: 0 0 2rem; color: var(--muted); font-size: 1.05rem; }
   button {
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-weight: 500;
     font-size: 1.25rem;
     color: var(--bone);
@@ -65,7 +72,7 @@
 <body>
 <main>
   <h1 lang="ka">ქართული ხელოვნება</h1>
-  <p>Georgian art, pulled from public archives. Press the button and you land on a random artist's page, where their works are shown.</p>
+  <p>Click this button to land on a random Georgian artist's page!</p>
 
   <button id="go" type="button" disabled>Open a random artist</button>
   <div id="status" role="status" aria-live="polite">Loading archives…</div>
