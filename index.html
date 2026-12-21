@@ -105,18 +105,21 @@
     return;
   }
 
-  const balanceMode = manifest.balance || 'sqrt';
+  // Tighter size-aware default: log1p compresses big page counts much harder than sqrt,
+  // while still keeping larger archives ahead of smaller ones.
+  const balanceMode = manifest.balance || 'log';
   const rawExponent = typeof manifest.balanceExponent === 'number' && manifest.balanceExponent > 0
     ? manifest.balanceExponent
-    : 0.5;
+    : 0.2;
 
   const baseWeightOf = a => {
     if (typeof a.weight === 'number' && a.weight > 0) return a.weight;
     const n = a.paths.length;
     if (balanceMode === 'archive') return 1;
     if (balanceMode === 'pooled') return n;
-    // Default: damped / sublinear scaling (sqrt by default).
-    return Math.pow(n, rawExponent);
+    if (balanceMode === 'sqrt') return Math.sqrt(n);
+    if (balanceMode === 'power') return Math.pow(n, rawExponent);
+    return Math.log1p(n);
   };
 
   const weights = archives.map(baseWeightOf);
@@ -155,8 +158,6 @@
     return buf[0] / 4294967296;
   };
 
-  // Two-step draw: pick an archive using damped/sublinear weights, then pick a page inside it.
-  // Explicit archive.weight overrides the automatic scaling factor.
   function pickPage() {
     let r = rand01() * totalWeight;
     let chosen = archives[archives.length - 1];
