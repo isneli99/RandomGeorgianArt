@@ -31,4 +31,4 @@ Running any of the scraping scripts will refresh archives.json.
 
 ## Build Requirements
 
-Python 3.8 or newer, standard library.
+Python 3.8 or newer; standard library.
