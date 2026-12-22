@@ -1,5 +1,7 @@
 # Random Georgian Art
 
+Live site: https://isneli99.github.io/RandomGeorgianArt/
+
 A one-button static site: press it and you land on a random page from an archive of Georgian art.
 
 ## Publish on GitHub Pages
@@ -24,8 +26,9 @@ Add an object to `archives.json`:
 
 The page joins `baseUrl` + each path. Every page across all archives has equal odds.
 
-## Refresh the art.gov.ge list
-`python3 scripts/scrape_art_gov_ge.py` re-reads the site's artist index and updates `archives.json`.
+## Refresh/rescrape
+Running any of the scraping scripts will refresh archives.json.
 
-## Note
-art.gov.ge only has pages per artist (each shows that artist's works), not per artwork, so the button opens a random artist page.
+## Build Requirements
+
+Python 3.8 or newer, standard library.
