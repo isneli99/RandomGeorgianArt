@@ -84,6 +84,7 @@
   .archives .visit { color: var(--muted); text-decoration: none; padding: .4rem .25rem; white-space: nowrap; }
   .archives .visit:hover, .archives .visit:focus-visible { color: var(--bone); text-decoration: underline; }
   .archive-actions { margin-top: .25rem; }
+  .bookmark { max-width: none; margin: 1.25rem 0 0; font-size: inherit; }
 </style>
 </head>
 <body>
@@ -104,6 +105,7 @@
         <button type="button" class="linkish" id="select-all">Select all</button>
       </div>
     </fieldset>
+    <p class="bookmark"><a id="random-link" href="random/">Bookmark this link</a> <span id="random-link-note">to jump straight to a random artist.</span></p>
   </footer>
 </main>
 
@@ -236,12 +238,27 @@
     }
   }
 
+  // The stand-alone link (random/) follows the checkboxes, so a bookmark can carry your choice.
+  const bookmark = document.getElementById('random-link');
+  const bookmarkNote = document.getElementById('random-link-note');
+  function updateBookmark() {
+    const on = selectedRows();
+    if (!on.length || on.length === rows.length) {
+      bookmark.href = 'random/';
+      bookmarkNote.textContent = 'to jump straight to a random artist.';
+      return;
+    }
+    bookmark.href = 'random/?only=' + on.map(r => encodeURIComponent(idOf(archives[r.i]))).join(',');
+    bookmarkNote.textContent = 'to jump straight to a random artist from your chosen archives.';
+  }
+
   function refresh() {
     updateStats();
     const none = selectedRows().length === 0;
     btn.disabled = none;
     status.textContent = none ? 'Pick at least one archive to draw from.' : '';
     status.classList.toggle('error', none);
+    updateBookmark();
   }
 
   function onToggle() {
@@ -289,6 +306,5 @@
   window.addEventListener('pageshow', refresh);
 })();
 </script>
-<script src="decor.js" defer></script>
 </body>
 </html>

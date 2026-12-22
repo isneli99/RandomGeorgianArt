@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Finding a random Georgian artist…</title>
+<style>
+  :root { --bg: #331D27; --bone: #e9e2d3; --muted: #a39a89; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--bone);
+    font-family: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6; display: grid; place-items: center; padding: 2rem 1.25rem;
+  }
+  main { max-width: 34rem; }
+  h1 { font-size: 1.4rem; font-weight: 500; margin: 0 0 .75rem; }
+  p { color: var(--muted); margin: 0 0 1rem; }
+  a { color: var(--bone); }
+  code { background: rgba(255,255,255,.08); padding: .1rem .35rem; border-radius: 3px; }
+  ul { color: var(--muted); padding-left: 1.2rem; }
+  .error h1 { color: #e8a49f; }
+</style>
+</head>
+<body>
+<main id="box">
+  <h1 id="title">Finding a random artist…</h1>
+  <p id="msg">One moment. If nothing happens, <a href="../">open the main page</a>.</p>
+  <noscript><p>This page needs JavaScript to pick a random page. <a href="../">Open the main page</a> instead.</p></noscript>
+</main>
+
+<script>
+/* Stand-alone "random artist" link: bookmark https://<site>/random/ and every visit
+ * redirects to a random page from the archives.
+ *
+ * Which archives are used (first match wins):
+ *   ?only=art-gov-ge,contemporary-art-archive   only these archives (ids from archives.json)
+ *   ?exclude=artist-pages                       everything except these
+ *   ?all                                        everything, ignoring choices saved on the main page
+ *   (nothing)                                   the archives ticked on the main page in this browser
+ *   ?help                                       list the archive ids instead of redirecting
+ * The draw is weighted exactly like the main page (keep this in sync with index.html).
+ * Parameters only choose among archives already in archives.json, never a web address.
+ */
+(async function run() {
+  const box = document.getElementById('box');
+  const title = document.getElementById('title');
+  const msg = document.getElementById('msg');
+  const params = new URLSearchParams(location.search);
+  const csv = name => (params.get(name) || '').split(',').map(s => s.trim()).filter(Boolean);
+  const idOf = a => a.id || a.name;
+
+  function show(heading, text, archives, isError) {
+    document.title = heading;
+    title.textContent = heading;
+    msg.replaceChildren(document.createTextNode(text + ' '));
+    const back = document.createElement('a');
+    back.href = '../'; back.textContent = 'Open the main page';
+    msg.append(back, '.');
+    if (archives) {
+      const ul = document.createElement('ul');
+      for (const a of archives) {
+        const li = document.createElement('li');
+        const code = document.createElement('code');
+        code.textContent = idOf(a);
+        li.append(code, ` \u2013 ${a.name}`);
+        ul.append(li);
+      }
+      box.append(ul);
+      const hint = document.createElement('p');
+      hint.append('Use them like ');
+      const ex = document.createElement('code');
+      ex.textContent = '?only=' + idOf(archives[0]);
+      hint.append(ex, ' (separate several with commas), or ');
+      const ex2 = document.createElement('code');
+      ex2.textContent = '?exclude=' + idOf(archives[archives.length - 1]);
+      hint.append(ex2, '.');
+      box.append(hint);
+    }
+    if (isError) box.classList.add('error');
+  }
+
+  let manifest, archives;
+  try {
+    const res = await fetch('../archives.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    manifest = await res.json();
+    archives = (manifest.archives || []).filter(a => a.paths && a.paths.length);
+    if (!archives.length) throw new Error('empty');
+  } catch (e) {
+    show('Couldn\u2019t load the archives', 'Something went wrong reading archives.json.', null, true);
+    return;
+  }
+
+  if (params.has('help')) {
+    show('Archive ids', 'These are the archives you can choose between.', archives, false);
+    return;
+  }
+
+  // ---- which archives are in the draw ----
+  const only = params.has('only') ? csv('only') : (params.has('archives') ? csv('archives') : null);
+  const exclude = params.has('exclude') ? csv('exclude') : null;
+  let pool = archives;
+  if (only || exclude) {
+    if (only) pool = pool.filter(a => only.includes(idOf(a)));
+    if (exclude) pool = pool.filter(a => !exclude.includes(idOf(a)));
+    if (!pool.length) {
+      show('No matching archive', 'Nothing is left after applying your choices.', archives, true);
+      return;
+    }
+  } else if (!params.has('all')) {
+    // Same saved choices as the main page's checkboxes (stored there as the ones switched OFF).
+    try {
+      const off = JSON.parse(localStorage.getItem('rga-excluded'));
+      if (Array.isArray(off)) {
+        const kept = archives.filter(a => !off.includes(idOf(a)));
+        if (kept.length) pool = kept;           // if everything was switched off, ignore it
+      }
+    } catch (e) { /* storage blocked: use everything */ }
+  }
+
+  // ---- weights: identical to index.html ----
+  const balanceMode = manifest.balance || 'log';
+  const rawExponent = typeof manifest.balanceExponent === 'number' && manifest.balanceExponent > 0
+    ? manifest.balanceExponent
+    : 0.2;
+  const baseWeightOf = a => {
+    if (typeof a.weight === 'number' && a.weight > 0) return a.weight;
+    const n = a.paths.length;
+    if (balanceMode === 'archive') return 1;
+    if (balanceMode === 'pooled') return n;
+    if (balanceMode === 'sqrt') return Math.sqrt(n);
+    if (balanceMode === 'power') return Math.pow(n, rawExponent);
+    return Math.log1p(n);
+  };
+
+  const rand = n => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
+  const rand01 = () => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] / 4294967296; };
+
+  function pickUrl() {
+    const weights = pool.map(baseWeightOf);
+    const total = weights.reduce((s, w) => s + w, 0);
+    let r = rand01() * total, chosen = pool[pool.length - 1];
+    for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r < 0) { chosen = pool[i]; break; } }
+    return (chosen.baseUrl || '') + chosen.paths[rand(chosen.paths.length)];
+  }
+
+  // Only ever send people to normal web addresses.
+  let url = null;
+  for (let tries = 0; tries < 25 && !url; tries++) {
+    const candidate = pickUrl();
+    if (/^https?:\/\//i.test(candidate)) url = candidate;
+  }
+  if (!url) {
+    show('Nothing to open', 'None of the chosen archives has a usable web address.', null, true);
+    return;
+  }
+
+  // replace(), not assign(): this page stays out of history, so Back doesn't bounce straight to a new random page.
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
