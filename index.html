@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Georgian Art</title>
+<meta name="description" content="A service for reaching a random page from an archive of Georgian art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "Archy EDT";
+    src: url("fonts/ArchyEDT-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --bg: #331D27;
+    --bone: #e9e2d3;
+    --muted: #a39a89;
+    --pomegranate: #b5362f;
+    --pomegranate-hi: #cf4a42;
+    --display: "Archy EDT", "Noto Sans Georgian", system-ui, sans-serif;
+    --sans: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--bone);
+    font-family: var(--sans);
+    line-height: 1.6;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+  }
+  main { width: 100%; max-width: 42rem; text-align: left; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 11vw, 6rem);
+    line-height: 1.05;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  p { max-width: 34rem; margin: 0 0 2rem; color: var(--muted); font-size: 1.05rem; }
+  button {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--bone);
+    background: var(--pomegranate);
+    border: 0;
+    border-radius: 2px;
+    padding: 1rem 1.75rem;
+    cursor: pointer;
+    min-height: 3.25rem;
+  }
+  button:hover:not(:disabled) { background: var(--pomegranate-hi); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+  #status { margin: 1.25rem 0 0; min-height: 1.5rem; font-size: .95rem; color: var(--muted); }
+  #status.error { color: #e8a49f; }
+  footer { margin-top: 3.5rem; font-size: .85rem; color: var(--muted); }
+  footer a { color: var(--bone); }
+  fieldset.archives { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .archives legend { padding: 0; margin: 0 0 .25rem; }
+  .archives ul { list-style: none; margin: 0; padding: 0; }
+  .archives li { display: flex; align-items: flex-start; gap: .7rem; padding: .35rem 0; }
+  .archives .item { min-width: 0; }
+  .archives label.name { display: block; cursor: pointer; color: var(--bone); font-size: .95rem; line-height: 1.4; }
+  .archives .meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; color: var(--muted); font-size: .85rem; }
+  .archives input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; flex: none; accent-color: var(--pomegranate); }
+  .archives input[type="checkbox"]:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+  /* small text-style buttons ("only", "select all"); override the big red button style */
+  button.linkish {
+    font-size: .85rem; font-weight: 400; color: var(--muted); background: none;
+    padding: .4rem .25rem; min-height: 0; border-radius: 0; text-decoration: underline; white-space: nowrap;
+  }
+  button.linkish:hover:not(:disabled), button.linkish:focus-visible { background: none; color: var(--bone); }
+  .archives .visit { color: var(--muted); text-decoration: none; padding: .4rem .25rem; white-space: nowrap; }
+  .archives .visit:hover, .archives .visit:focus-visible { color: var(--bone); text-decoration: underline; }
+  .archive-actions { margin-top: .25rem; }
+  .bookmark { max-width: none; margin: 1.25rem 0 0; font-size: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1 lang="ka">ქართული ხელოვნება</h1>
+  <p>Click this button to land on a random Georgian artist's page!</p>
+
+  <button id="go" type="button" disabled>Open a random artist</button>
+  <div id="status" role="status" aria-live="polite">Loading archives…</div>
+
+  <noscript><p>This page needs JavaScript to pick a random page.</p></noscript>
+
+  <footer>
+    <fieldset class="archives">
+      <legend>Draw from these archives</legend>
+      <ul id="archive-list"></ul>
+      <div class="archive-actions" id="archive-actions" hidden>
+        <button type="button" class="linkish" id="select-all">Select all</button>
+      </div>
+    </fieldset>
+    <p class="bookmark"><a id="random-link" href="random/">Bookmark this link</a> <span id="random-link-note">to jump straight to a random artist.</span></p>
+  </footer>
+</main>
+
+<script src="picker.js"></script>
+<script>
+(async () => {
+  const btn = document.getElementById('go');
+  const status = document.getElementById('status');
+  const list = document.getElementById('archive-list');
+
+  const { idOf, weightOf, pickUrl } = window.RGAPicker;
+
+  let manifest;
+  let archives = [];
+  try {
+    const res = await fetch('archives.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    manifest = await res.json();
+    archives = (manifest.archives || []).filter(a => a.paths && a.paths.length);
+    if (!archives.length) throw new Error('empty');
+  } catch (e) {
+    status.textContent = 'Could not load archives.json. If you opened this file directly, serve the folder instead (for example with: python3 -m http.server).';
+    status.classList.add('error');
+    return;
+  }
+
+  const weights = archives.map(a => weightOf(a, manifest));
+  const totalPages = archives.reduce((sum, a) => sum + a.paths.length, 0);
+
+  // ---- Choosing which archives to draw from (remembered in this browser) ----
+  // We store what is switched OFF, so archives added later start out included.
+  const STORE_KEY = 'rga-excluded';
+  const loadExcluded = () => {
+    try { const v = JSON.parse(localStorage.getItem(STORE_KEY)); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  };
+  const saveExcluded = ids => {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(ids)); } catch (e) { /* storage blocked: fine */ }
+  };
+  const excluded = new Set(loadExcluded());
+  const several = archives.length > 1;
+
+  const rows = [];   // { i, n, pageShare, box, stats }
+  for (let i = 0; i < archives.length; i++) {
+    const a = archives[i];
+    const n = a.paths.length;
+    const row = {
+      i, n,
+      pageShare: totalPages > 0 ? ((n / totalPages) * 100).toFixed(1) : '0.0',
+      box: document.createElement('input'),
+      stats: document.createElement('span'),
+    };
+    const li = document.createElement('li');
+    const item = document.createElement('div');
+    item.className = 'item';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    row.box.type = 'checkbox';
+    row.box.id = `archive-${i}`;
+    row.box.checked = !excluded.has(idOf(a));
+    row.box.addEventListener('change', onToggle);
+    const name = document.createElement('label');
+    name.className = 'name';
+    name.htmlFor = row.box.id;
+    name.textContent = a.name + (a.names && a.names.length ? ': ' + a.names.join(', ') : '');
+    row.stats.className = 'count';
+    meta.append(row.stats);
+    item.append(name, meta);
+    li.append(row.box, item);
+
+    if (several) {                             // "only": switch every other archive off
+      const only = document.createElement('button');
+      only.type = 'button';
+      only.className = 'linkish';
+      only.textContent = 'only';
+      only.setAttribute('aria-label', `Draw only from ${a.name}`);
+      only.addEventListener('click', () => {
+        rows.forEach(r => { r.box.checked = (r === row); });
+        onToggle();
+      });
+      meta.append(only);
+    }
+    if (a.baseUrl) {                           // small link out to the archive itself
+      const visit = document.createElement('a');
+      visit.className = 'visit';
+      visit.href = a.baseUrl;
+      visit.rel = 'noopener';
+      visit.textContent = 'visit \u2197';
+      visit.setAttribute('aria-label', `Visit ${a.name}`);
+      meta.append(visit);
+    }
+    list.append(li);
+    rows.push(row);
+  }
+
+  if (several) {
+    document.getElementById('archive-actions').hidden = false;
+    document.getElementById('select-all').addEventListener('click', () => {
+      rows.forEach(r => { r.box.checked = true; });
+      onToggle();
+    });
+  }
+
+  const selectedRows = () => rows.filter(r => r.box.checked);
+
+  // Odds shown next to each archive are among the archives currently switched on.
+  function updateStats() {
+    const total = selectedRows().reduce((sum, r) => sum + weights[r.i], 0);
+    for (const r of rows) {
+      const pages = `${r.n} ${r.n === 1 ? 'page' : 'pages'}`;
+      const chance = r.box.checked && total > 0
+        ? `~${((weights[r.i] / total) * 100).toFixed(1)}% chance`
+        : 'not included';
+      r.stats.textContent = `(${pages}, ~${r.pageShare}% of total, ${chance})`;
+    }
+  }
+
+  // The stand-alone link (random/) follows the checkboxes, so a bookmark can carry your choice.
+  const bookmark = document.getElementById('random-link');
+  const bookmarkNote = document.getElementById('random-link-note');
+  function updateBookmark() {
+    const on = selectedRows();
+    if (!on.length || on.length === rows.length) {
+      bookmark.href = 'random/';
+      bookmarkNote.textContent = 'to jump straight to a random artist.';
+      return;
+    }
+    bookmark.href = 'random/?only=' + on.map(r => encodeURIComponent(idOf(archives[r.i]))).join(',');
+    bookmarkNote.textContent = 'to jump straight to a random artist from your chosen archives.';
+  }
+
+  function refresh() {
+    updateStats();
+    const none = selectedRows().length === 0;
+    btn.disabled = none;
+    status.textContent = none ? 'Pick at least one archive to draw from.' : '';
+    status.classList.toggle('error', none);
+    updateBookmark();
+  }
+
+  function onToggle() {
+    saveExcluded(rows.filter(r => !r.box.checked).map(r => idOf(archives[r.i])));
+    refresh();
+  }
+
+  refresh();
+
+  btn.addEventListener('click', () => {
+    const url = pickUrl(selectedRows().map(r => archives[r.i]), manifest);
+    if (!url) { refresh(); return; }
+    btn.disabled = true;
+    status.textContent = 'Opening\u2026';
+    window.location.assign(url);
+  });
+
+  window.addEventListener('pageshow', refresh);
+})();
+</script>
+<script src="decor.js" defer></script>
+</body>
+</html>
