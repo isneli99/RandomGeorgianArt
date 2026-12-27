@@ -18,6 +18,15 @@ Add an object to `archives.json`:
 
 The page joins `baseUrl` + each path.
 
+## Add artist page
+Run add_artist.py script from repo root.
+
+Asks the artist's name and page link, adds both to artist-pages in archives.json. You can also pass them directly: 
+
+python3 scripts/add_artist.py "Artist Name" https://example.com/.
+
+Refuses links that don't start with http and ones already listed. Commit and push new archives.json file at end.
+
 ## Refresh/rescrape
 Running any of the scraping scripts will refresh archives.json.
 
