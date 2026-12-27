@@ -1,0 +1,10 @@
+# scraper debug dump
+scripts/sample_artist_page.html
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS clutter
+.DS_Store
+Thumbs.db
