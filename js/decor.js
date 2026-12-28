@@ -9,10 +9,10 @@
 
   const CONFIG = {
     manifest: 'decor.json',
-    maxAtOnce: { desktop: 6, mobile: 3 },   // how many images can be visible together
+    maxAtOnce: { desktop: 8, mobile: 4 },   // how many images can be visible together
     mobileWidth: 700,                       // px; below this we use the mobile numbers
     spawnEveryMs: 3000,                     // how often a new image may start fading in
-    fadeMs: [9000, 15000],                  // min/max time for one full fade in + out
+    fadeMs: [10000, 18000],                  // min/max time for one full fade in + out
     sizePx: [110, 230],                     // min/max image width (smaller on phones)
     peakOpacity: [0.30, 0.45],              // how visible at the brightest moment
     peakOpacityUnderText: 0.16,             // used when it can't avoid the text column
