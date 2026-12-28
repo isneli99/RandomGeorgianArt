@@ -1,6 +1,5 @@
 /* Fading decorative cutouts for the Random Georgian Art page.
  *
- * Add to index.html, just before </body>:   <script src="decor.js" defer></script>
  *
  * Images and their credits live in decor.json. An image with no valid credit is
  * skipped on purpose, so nothing goes on the site without a recorded source.
@@ -8,13 +7,12 @@
 (() => {
   'use strict';
 
-  // ---- Settings you can tweak ---------------------------------------------
   const CONFIG = {
     manifest: 'decor.json',
-    maxAtOnce: { desktop: 4, mobile: 2 },   // how many images can be visible together
+    maxAtOnce: { desktop: 8, mobile: 4 },   // how many images can be visible together
     mobileWidth: 700,                       // px; below this we use the mobile numbers
     spawnEveryMs: 3000,                     // how often a new image may start fading in
-    fadeMs: [9000, 15000],                  // min/max time for one full fade in + out
+    fadeMs: [10000, 18000],                  // min/max time for one full fade in + out
     sizePx: [110, 230],                     // min/max image width (smaller on phones)
     peakOpacity: [0.30, 0.45],              // how visible at the brightest moment
     peakOpacityUnderText: 0.16,             // used when it can't avoid the text column
