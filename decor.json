@@ -44,6 +44,15 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "note": "cut out, background removed"
+    },
+    {
+      "id": "2023-ferrero-rocher-2",
+      "title": "2023 Ferrero Rocher (2)",
+      "author": "Jacek Halicki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Ferrero_Rocher_(2).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "cut out, background removed"
     }
   ],
   "items": [
@@ -95,6 +104,41 @@
     {
       "src": "assets/decor/snowflake_macro_photography_1.png",
       "credit": "snowflake-macro-photography-1",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/rocher1.png",
+      "credit": "2023-ferrero-rocher-2",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/rocher2.png",
+      "credit": "2023-ferrero-rocher-2",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/rocher3.png",
+      "credit": "2023-ferrero-rocher-2",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/rocher4.png",
+      "credit": "2023-ferrero-rocher-2",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/rocher5.png",
+      "credit": "2023-ferrero-rocher-2",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/rocher6.png",
+      "credit": "2023-ferrero-rocher-2",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/rocher7.png",
+      "credit": "2023-ferrero-rocher-2",
       "kind": "seasonal"
     }
   ]
