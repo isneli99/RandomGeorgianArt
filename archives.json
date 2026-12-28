@@ -5871,8 +5871,70 @@
    "id": "artist-pages",
    "name": "Artists' personal pages",
    "baseUrl": "",
-   "names": ["Nika Japaridze"],
-   "paths": ["https://www.nickjaparidze.com/"]
+   "names": [
+    "Nika Japaridze"
+   ],
+   "paths": [
+    "https://www.nickjaparidze.com/"
+   ]
+  },
+  {
+   "id": "videoimage",
+   "name": "VIDEO.IMAGE, video art archive (videoimage.ge)",
+   "baseUrl": "https://videoimage.ge/",
+   "paths": [
+    "en/artists/aleksi-soselia",
+    "en/artists/ana-chaduneli",
+    "en/artists/ana-chorgolashvili",
+    "en/artists/ana-jikia",
+    "en/artists/ana-martiashvili",
+    "en/artists/andria-dolidze",
+    "en/artists/anna-dziapshipa",
+    "en/artists/bessa-kartlelishvili",
+    "en/artists/chubika",
+    "en/artists/dach",
+    "en/artists/david-chikhadze",
+    "en/artists/dima-dadiani",
+    "en/artists/dimitri-tsutskiridze",
+    "en/artists/elene-gabrichidze",
+    "en/artists/elene-rakviashvili",
+    "en/artists/gegi-khaburzania",
+    "en/artists/gigi-guledani",
+    "en/artists/gio-sumbadze",
+    "en/artists/giorgi-gedevanidze",
+    "en/artists/giorgi-grdzelishvili",
+    "en/artists/goslab",
+    "en/artists/gvantsa-jishkariani",
+    "en/artists/iliko-zautashvili",
+    "en/artists/ioanna-tsulaia",
+    "en/artists/koka-vashakidze",
+    "en/artists/kote-marjanishvili",
+    "en/artists/kristine-tusiashvili",
+    "en/artists/lado-oniani",
+    "en/artists/lasha-babuadze",
+    "en/artists/levan-chogoshvili",
+    "en/artists/maka-kiladze",
+    "en/artists/mamuka-japharidze",
+    "en/artists/margo-korableva-performance-theatre",
+    "en/artists/mariam-natroshvili-and-detu-jincharadze",
+    "en/artists/maya-sumbadze",
+    "en/artists/mishiko-sulakauri",
+    "en/artists/nadia-tsulukidze",
+    "en/artists/natia-chikvaidze",
+    "en/artists/nika-machaidze-nikakoi-erast",
+    "en/artists/nikoloz-kapanadze",
+    "en/artists/nino-sekhniashvili",
+    "en/artists/papuna-chivadze",
+    "en/artists/salome-dumbadze",
+    "en/artists/salome-machaidze",
+    "en/artists/sandro-sulaberidze",
+    "en/artists/sophia-tabatadze",
+    "en/artists/tamar-chaduneli",
+    "en/artists/tamuna-karumidze",
+    "en/artists/tornike-dadiani",
+    "en/artists/vato-urushadze",
+    "en/artists/zura-apkhazi"
+   ]
   }
  ]
 }

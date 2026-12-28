@@ -62,6 +62,14 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "note": "cut out, background removed"
+    },
+    {
+      "id": "horned-lark-national-elk-refuge-wyoming",
+      "title": "Horned Lark, National Elk Refuge, Wyoming (12974600893)",
+      "author": "USFWS Mountain-Prairie",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horned_Lark,_National_Elk_Refuge,_Wyoming_(12974600893).jpg",
+      "license": "Public domain",
+      "note": "cut out, background removed"
     }
   ],
   "items": [
@@ -153,6 +161,11 @@
     {
       "src": "assets/decor/mozartchocolates7.png",
       "credit": "mozartchocolates7",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/horned_lark-_national_elk_refuge-_wyoming_-12974600893-.png",
+      "credit": "horned-lark-national-elk-refuge-wyoming",
       "kind": "seasonal"
     }
   ]
