@@ -8,14 +8,94 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "rings cut out, background removed"
+    },
+    {
+      "id": "snowflake-flickr-alexey-kljatov-6",
+      "title": "Snowflake - Flickr - Alexey Kljatov (6)",
+      "author": "Alexey Kljatov",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowflake_-_Flickr_-_Alexey_Kljatov_(6).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "snowflake-flickr-alexey-kljatov",
+      "title": "Snowflake - Flickr - Alexey Kljatov",
+      "author": "Alexey Kljatov",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowflake_-_Flickr_-_Alexey_Kljatov.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "stellar-dendrite-snowflake",
+      "title": "Stellar dendrite snowflake",
+      "author": "Janeklass",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stellar_dendrite_snowflake.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "snowflake-macro-photography-1",
+      "title": "Snowflake macro photography 1",
+      "author": "Alexey Kljatov",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowflake_macro_photography_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "cut out, background removed"
     }
   ],
   "items": [
-    { "src": "assets/decor/enamel-ring-red-green-ornate.png", "credit": "enamel-rings", "kind": "jewelry" },
-    { "src": "assets/decor/enamel-ring-red-mandala.png", "credit": "enamel-rings", "kind": "jewelry" },
-    { "src": "assets/decor/enamel-ring-multi-green.png", "credit": "enamel-rings", "kind": "jewelry" },
-    { "src": "assets/decor/enamel-ring-blue-square.png", "credit": "enamel-rings", "kind": "jewelry" },
-    { "src": "assets/decor/enamel-ring-tree-red.png", "credit": "enamel-rings", "kind": "jewelry" },
-    { "src": "assets/decor/enamel-ring-tree-blue.png", "credit": "enamel-rings", "kind": "jewelry" }
+    {
+      "src": "assets/decor/enamel-ring-red-green-ornate.png",
+      "credit": "enamel-rings",
+      "kind": "jewelry"
+    },
+    {
+      "src": "assets/decor/enamel-ring-red-mandala.png",
+      "credit": "enamel-rings",
+      "kind": "jewelry"
+    },
+    {
+      "src": "assets/decor/enamel-ring-multi-green.png",
+      "credit": "enamel-rings",
+      "kind": "jewelry"
+    },
+    {
+      "src": "assets/decor/enamel-ring-blue-square.png",
+      "credit": "enamel-rings",
+      "kind": "jewelry"
+    },
+    {
+      "src": "assets/decor/enamel-ring-tree-red.png",
+      "credit": "enamel-rings",
+      "kind": "jewelry"
+    },
+    {
+      "src": "assets/decor/enamel-ring-tree-blue.png",
+      "credit": "enamel-rings",
+      "kind": "jewelry"
+    },
+    {
+      "src": "assets/decor/snowflakekljatov6.png",
+      "credit": "snowflake-flickr-alexey-kljatov-6",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/snowflakekljatov.png",
+      "credit": "snowflake-flickr-alexey-kljatov",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/stellar_dendrite_snowflake.png",
+      "credit": "stellar-dendrite-snowflake",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/snowflake_macro_photography_1.png",
+      "credit": "snowflake-macro-photography-1",
+      "kind": "seasonal"
+    }
   ]
 }
