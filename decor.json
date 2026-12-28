@@ -53,6 +53,15 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "note": "cut out, background removed"
+    },
+    {
+      "id": "mozartchocolates7",
+      "title": "Mozartchocolates7",
+      "author": "Hortensja Bukietowa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mozartchocolates7.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "cut out, background removed"
     }
   ],
   "items": [
@@ -139,6 +148,11 @@
     {
       "src": "assets/decor/rocher7.png",
       "credit": "2023-ferrero-rocher-2",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/mozartchocolates7.png",
+      "credit": "mozartchocolates7",
       "kind": "seasonal"
     }
   ]
