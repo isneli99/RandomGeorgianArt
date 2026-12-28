@@ -6003,6 +6003,23 @@
     "artists/6a882dc8f313a0a4d15690c5",
     "artists/6b264508a0c10d620435d8d5"
    ]
+  },
+  {
+   "id": "tpmm",
+   "name": "Tbilisi Photography & Multimedia Museum (tpmm.ge)",
+   "baseUrl": "https://tpmm.ge/",
+   "paths": [
+    "en/archives-item/dina-oganova",
+    "en/archives-item/george-nebieridze",
+    "en/archives-item/georgi-tsagareli",
+    "en/archives-item/giorgi-shengelia",
+    "en/archives-item/guram-tsibakhashvili",
+    "en/archives-item/lado-lomitashvili-",
+    "en/archives-item/levan-kherkheulidze",
+    "en/archives-item/nata-sopromadze",
+    "en/archives-item/omar-gogichaishvili",
+    "en/archives-item/shakh-aivazov"
+   ]
   }
  ]
 }
