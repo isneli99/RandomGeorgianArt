@@ -55,6 +55,7 @@
     // archive names (an archive without an entry shows its name from archives.json)
     'archive.art-gov-ge':               { en: 'Web Archive of Contemporary Georgian Visual Art (art.gov.ge)', ka: 'თანამედროვე ქართული ვიზუალური ხელოვნების ვებარქივი (art.gov.ge)' },
     'archive.contemporary-art-archive': { en: 'Contemporary Art Archive, Tbilisi (contemporary.artarchive.network)', ka: 'თანამედროვე ხელოვნების არქივი, თბილისი (contemporary.artarchive.network)' },
+    'archive.artworks-masters':         { en: 'Artworks.ge masters (artworks.ge)', ka: 'Artworks.ge – დიდოსტატები (artworks.ge)' },
     'archive.artist-pages':             { en: 'Artists\u2019 personal pages', ka: 'ხელოვანების პირადი გვერდები' },
   };
 

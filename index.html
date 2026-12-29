@@ -182,7 +182,7 @@
     const archiveName = { key: `archive.${idOf(a)}`, fallback: a.name };
     const title = document.createElement('span');
     i18n.set(title, archiveName.key, archiveName);
-    name.append(title, a.names && a.names.length ? ': ' + a.names.join(', ') : '');
+    name.append(title, a.id === 'artist-pages' && a.names && a.names.length ? ': ' + a.names.join(', ') : '');
     row.stats.className = 'count';
     meta.append(row.stats);
     item.append(name, meta);
