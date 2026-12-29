@@ -59,9 +59,6 @@
     min-height: 3.25rem;
   }
 
-  <section id="artist-of-the-day"></section>          
-  <script src="js/artist-of-the-day.js" defer></script> 
-
   button:hover:not(:disabled) { background: var(--pomegranate-hi); }
   button:active:not(:disabled) { transform: translateY(1px); }
   button:disabled { opacity: .5; cursor: default; }
@@ -98,6 +95,9 @@
 
   <button id="go" type="button" disabled>Open a random artist</button>
   <div id="status" role="status" aria-live="polite">Loading archives…</div>
+
+  <section id="artist-of-the-day"></section>          
+  <script src="js/artist-of-the-day.js" defer></script> 
 
   <noscript><p>This page needs JavaScript to pick a random page.</p></noscript>
 
