@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Random Georgian Art</title>
+<title data-i18n="title.main">Random Georgian Art</title>
 <meta name="description" content="A service for reaching a random page from an archive of Georgian art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +58,7 @@
     cursor: pointer;
     min-height: 3.25rem;
   }
+
   button:hover:not(:disabled) { background: var(--pomegranate-hi); }
   button:active:not(:disabled) { transform: translateY(1px); }
   button:disabled { opacity: .5; cursor: default; }
@@ -89,27 +90,32 @@
 </head>
 <body>
 <main>
+  <button type="button" class="linkish" data-lang-toggle></button>
   <h1 lang="ka">ქართული ხელოვნება</h1>
-  <p>Click this button to land on a random Georgian artist's page!</p>
+  <p data-i18n="intro">Click this button to land on a random Georgian artist's page!</p>
 
-  <button id="go" type="button" disabled>Open a random artist</button>
-  <div id="status" role="status" aria-live="polite">Loading archives…</div>
+  <button id="go" type="button" disabled data-i18n="open">Open a random artist</button>
+  <div id="status" role="status" aria-live="polite" data-i18n="loading">Loading archives…</div>
 
-  <noscript><p>This page needs JavaScript to pick a random page.</p></noscript>
+  <section id="artist-of-the-day"></section>          
+  <script src="js/artist-of-the-day.js" defer></script> 
+
+  <noscript><p data-i18n="noscript">This page needs JavaScript to pick a random page.</p></noscript>
 
   <footer>
     <fieldset class="archives">
-      <legend>Draw from these archives</legend>
+      <legend data-i18n="legend">Draw from these archives</legend>
       <ul id="archive-list"></ul>
       <div class="archive-actions" id="archive-actions" hidden>
-        <button type="button" class="linkish" id="select-all">Select all</button>
+        <button type="button" class="linkish" id="select-all" data-i18n="selectAll">Select all</button>
       </div>
     </fieldset>
-    <p class="bookmark"><a id="random-link" href="random/">Bookmark this link</a> <span id="random-link-note">to jump straight to a random artist.</span></p>
-    <p class="bookmark"><a href="suggest/">Suggest an artist</a></p>
+    <p class="bookmark"><a id="random-link" href="random/" data-i18n="bookmark">Bookmark this link</a> <span id="random-link-note" data-i18n="bookmarkAll">to jump straight to a random artist.</span></p>
+    <p class="bookmark"><a href="suggest/" data-i18n="suggestLink">Suggest an artist</a></p>
   </footer>
 </main>
 
+<script src="js/i18n.js"></script>
 <script src="js/picker.js"></script>
 <script>
 (async () => {
@@ -118,6 +124,8 @@
   const list = document.getElementById('archive-list');
 
   const { idOf, weightOf, pickUrl } = window.RGAPicker;
+
+  const i18n = window.RGAI18n;
 
   let manifest;
   let archives = [];
@@ -128,7 +136,7 @@
     archives = (manifest.archives || []).filter(a => a.paths && a.paths.length);
     if (!archives.length) throw new Error('empty');
   } catch (e) {
-    status.textContent = 'Could not load archives.json. If you opened this file directly, serve the folder instead (for example with: python3 -m http.server).';
+    i18n.set(status, 'loadError');
     status.classList.add('error');
     return;
   }
@@ -171,7 +179,10 @@
     const name = document.createElement('label');
     name.className = 'name';
     name.htmlFor = row.box.id;
-    name.textContent = a.name + (a.names && a.names.length ? ': ' + a.names.join(', ') : '');
+    const archiveName = { key: `archive.${idOf(a)}`, fallback: a.name };
+    const title = document.createElement('span');
+    i18n.set(title, archiveName.key, archiveName);
+    name.append(title, a.names && a.names.length ? ': ' + a.names.join(', ') : '');
     row.stats.className = 'count';
     meta.append(row.stats);
     item.append(name, meta);
@@ -181,8 +192,8 @@
       const only = document.createElement('button');
       only.type = 'button';
       only.className = 'linkish';
-      only.textContent = 'only';
-      only.setAttribute('aria-label', `Draw only from ${a.name}`);
+      i18n.set(only, 'only');
+      i18n.aria(only, 'onlyAria', { archive: archiveName });
       only.addEventListener('click', () => {
         rows.forEach(r => { r.box.checked = (r === row); });
         onToggle();
@@ -194,8 +205,8 @@
       visit.className = 'visit';
       visit.href = a.baseUrl;
       visit.rel = 'noopener';
-      visit.textContent = 'visit \u2197';
-      visit.setAttribute('aria-label', `Visit ${a.name}`);
+      i18n.set(visit, 'visit');
+      i18n.aria(visit, 'visitAria', { archive: archiveName });
       meta.append(visit);
     }
     list.append(li);
@@ -216,11 +227,12 @@
   function updateStats() {
     const total = selectedRows().reduce((sum, r) => sum + weights[r.i], 0);
     for (const r of rows) {
-      const pages = `${r.n} ${r.n === 1 ? 'page' : 'pages'}`;
-      const chance = r.box.checked && total > 0
-        ? `~${((weights[r.i] / total) * 100).toFixed(1)}% chance`
-        : 'not included';
-      r.stats.textContent = `(${pages}, ~${r.pageShare}% of total, ${chance})`;
+      const on = r.box.checked && total > 0;
+      i18n.set(r.stats, `${on ? 'stats' : 'statsOff'}.${r.n === 1 ? 'one' : 'many'}`, {
+        n: r.n,
+        share: r.pageShare,
+        chance: on ? ((weights[r.i] / total) * 100).toFixed(1) : 0,
+      });
     }
   }
 
@@ -231,18 +243,18 @@
     const on = selectedRows();
     if (!on.length || on.length === rows.length) {
       bookmark.href = 'random/';
-      bookmarkNote.textContent = 'to jump straight to a random artist.';
+      i18n.set(bookmarkNote, 'bookmarkAll');
       return;
     }
     bookmark.href = 'random/?only=' + on.map(r => encodeURIComponent(idOf(archives[r.i]))).join(',');
-    bookmarkNote.textContent = 'to jump straight to a random artist from your chosen archives.';
+    i18n.set(bookmarkNote, 'bookmarkChosen');
   }
 
   function refresh() {
     updateStats();
     const none = selectedRows().length === 0;
     btn.disabled = none;
-    status.textContent = none ? 'Pick at least one archive to draw from.' : '';
+    i18n.set(status, none ? 'pickOne' : null);
     status.classList.toggle('error', none);
     updateBookmark();
   }
@@ -258,7 +270,7 @@
     const url = pickUrl(selectedRows().map(r => archives[r.i]), manifest);
     if (!url) { refresh(); return; }
     btn.disabled = true;
-    status.textContent = 'Opening\u2026';
+    i18n.set(status, 'opening');
     window.location.assign(url);
   });
 
@@ -266,7 +278,5 @@
 })();
 </script>
 <script src="js/decor.js" defer></script>
-<section id="artist-of-the-day"></section>          
-<script src="js/artist-of-the-day.js" defer></script> 
 </body>
 </html>

@@ -16,7 +16,6 @@
     sizePx: [110, 230],                     // min/max image width (smaller on phones)
     peakOpacity: [0.30, 0.45],              // how visible at the brightest moment
     peakOpacityUnderText: 0.16,             // used when it can't avoid the text column
-    creditsLabel: 'Image credits',
   };
 
   const css = `
@@ -148,7 +147,7 @@
     const details = document.createElement('details');
     details.className = 'decor-credits';
     const summary = document.createElement('summary');
-    summary.textContent = CONFIG.creditsLabel;
+    window.RGAI18n.set(summary, 'credits');
     const ul = document.createElement('ul');
     for (const id of usedIds) {
       const c = creditsById.get(id);
@@ -156,7 +155,9 @@
       const li = document.createElement('li');
       const src = document.createElement('a');
       src.href = c.sourceUrl; src.rel = 'noopener'; src.textContent = `\u201C${c.title}\u201D`;
-      li.append(src, ` by ${c.author}`);
+      const by = document.createElement('span');
+      window.RGAI18n.set(by, 'creditBy', { author: c.author });
+      li.append(src, by);
       if (c.license) {
         li.append(', ');
         if (c.licenseUrl) {
@@ -166,7 +167,9 @@
         } else li.append(c.license);
       }
       if (c.note) li.append(` (${c.note})`);
-      li.append(` \u2013 ${count} ${count === 1 ? 'image' : 'images'}`);
+      const total = document.createElement('span');
+      window.RGAI18n.set(total, `images.${count === 1 ? 'one' : 'many'}`, { n: count });
+      li.append(total);
       ul.append(li);
     }
     details.append(summary, ul);

@@ -113,7 +113,7 @@
       shownDay = day;
       const artist = artistForDay(artists, day);
       const heading = document.createElement('h2');
-      heading.textContent = 'Artist of the day';
+      window.RGAI18n.set(heading, 'today');
       const link = document.createElement('a');
       link.href = artist.url;
       link.rel = 'noopener';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suggest an artist · Random Georgian Art</title>
+<title data-i18n="title.suggest">Suggest an artist · Random Georgian Art</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500&display=swap" rel="stylesheet">
 <style>
   @font-face { font-family: "Archy EDT"; src: url("../fonts/ArchyEDT-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
@@ -23,42 +23,44 @@
   button:hover:not(:disabled) { background: var(--pomegranate-hi); }
   button:disabled { opacity: .5; }
   :focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
-  label span { display: block; color: var(--muted); font-size: .9rem; }
+  button.lang { margin: 0; padding: .25rem 0; background: none; font-size: .9rem; text-decoration: underline; }
+  button.lang:hover:not(:disabled) { background: none; }
   .trap { position: absolute; left: -9999px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Suggest an artist</h1>
-  <p>Know a Georgian artist you’d like to see here? Let us know! We’ll review each suggestion :)</p>
-  <p lang="ka">გინდათ საყვარელი ხელოვანი დავამატოთ? გვაცნობეთ :) ყოველ მოთხოვნას გავითვალისწინებთ!</p>
+  <button type="button" class="lang" data-lang-toggle></button>
+  <h1 data-i18n="suggestLink">Suggest an artist</h1>
+  <p data-i18n="suggestIntro">Know a Georgian artist you’d like to see here? Let us know! We’ll review each suggestion :)</p>
 
   <form id="form" action="https://formspree.io/f/mjyrjnjd" method="POST">
-    <label for="artist">Artist’s name <span lang="ka">სახელი</span></label>
+    <label for="artist"><span data-i18n="artistName">Artist’s name</span></label>
     <input id="artist" name="artist" required maxlength="120">
-    <label for="url">Link to their page <span lang="ka">გვერდის ბმული</span></label>
+    <label for="url"><span data-i18n="artistLink">Link to their page</span></label>
     <input id="url" name="page" type="url" required placeholder="https://" maxlength="500">
-    <label for="note">Anything else? (optional) <span lang="ka">კიდევ რამე? (არასავალდებულო)</span></label>
+    <label for="note"><span data-i18n="note">Anything else? (optional)</span></label>
     <textarea id="note" name="note" rows="3" maxlength="1000"></textarea>
     <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button id="send">Send suggestion</button>
+    <button id="send" data-i18n="send">Send suggestion</button>
   </form>
   <p id="status" role="status"></p>
-  <p><a href="../">← Back to the main page</a></p>
+  <p><a href="../" data-i18n="back">← Back to the main page</a></p>
 </main>
+<script src="../js/i18n.js"></script>
 <script>
   const form = document.getElementById('form'), send = document.getElementById('send'), status = document.getElementById('status');
   form.addEventListener('submit', async e => {
     e.preventDefault();
     send.disabled = true;
-    status.textContent = 'Sending…';
+    RGAI18n.set(status, 'sending');
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(res.status);
       form.reset();
-      status.textContent = 'Thank you! Your suggestion was sent.';
+      RGAI18n.set(status, 'sent');
     } catch (err) {
-      status.textContent = 'That didn’t send. Please try again later.';
+      RGAI18n.set(status, 'sendError');
     }
     send.disabled = false;
   });
