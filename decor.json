@@ -70,6 +70,87 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horned_Lark,_National_Elk_Refuge,_Wyoming_(12974600893).jpg",
       "license": "Public domain",
       "note": "cut out, background removed"
+    },
+    {
+      "id": "gift-dynamic-color",
+      "title": "Gift-dynamic-color",
+      "author": "Vijay Verma",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gift-dynamic-color.png",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "gift-dynamic-clay",
+      "title": "Gift-dynamic-clay",
+      "author": "Vijay Verma",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gift-dynamic-clay.png",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "julgransprydnader-tomtar-dm-19570",
+      "title": "Julgransprydnader tomtar - DM 19570",
+      "author": "Per Eriksson, Dalarnas museum",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Julgransprydnader_tomtar_-_DM_19570.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "fao-commemorative-1976-christmas-silver",
+      "title": "FAO Commemorative 1976 Christmas Silver Reverse",
+      "author": "BearCreek70",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:FAO_Commemorative_1976_Christmas_Silver_Reverse.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "czerwona-bombka-choinkowa-ze-stanu-tenne",
+      "title": "Czerwona bombka choinkowa ze stanu Tennessee USA zblizenie",
+      "author": "w:User:KamrynsMom",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czerwona_bombka_choinkowa_ze_stanu_Tennessee_USA_zblizenie.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "christmastreeornament010-preview",
+      "title": "ChristmasTreeOrnament010 PREVIEW",
+      "author": "ambientCG.com / Lennart Demes",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChristmasTreeOrnament010_PREVIEW.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "christmastreeornament009-preview",
+      "title": "ChristmasTreeOrnament009 PREVIEW",
+      "author": "ambientCG.com / Lennart Demes",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChristmasTreeOrnament009_PREVIEW.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "christmastreeornament006-preview",
+      "title": "ChristmasTreeOrnament006 PREVIEW",
+      "author": "ambientCG.com / Lennart Demes",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChristmasTreeOrnament006_PREVIEW.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "note": "cut out, background removed"
+    },
+    {
+      "id": "1980",
+      "title": "Елочные украшения СССР 1980-е годы",
+      "author": "Liilia Moroz",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%95%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5_%D1%83%D0%BA%D1%80%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D1%8F_%D0%A1%D0%A1%D0%A1%D0%A0_1980-%D0%B5_%D0%B3%D0%BE%D0%B4%D1%8B.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "cut out, background removed"
     }
   ],
   "items": [
@@ -166,6 +247,51 @@
     {
       "src": "assets/decor/horned_lark-_national_elk_refuge-_wyoming_-12974600893-.png",
       "credit": "horned-lark-national-elk-refuge-wyoming",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/gift-dynamic-color.png",
+      "credit": "gift-dynamic-color",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/gift-dynamic-clay.png",
+      "credit": "gift-dynamic-clay",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/julgransprydnader_tomtar_-_dm_19570.png",
+      "credit": "julgransprydnader-tomtar-dm-19570",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/fao_commemorative_1976_christmas_silver_reverse.png",
+      "credit": "fao-commemorative-1976-christmas-silver",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/czerwona_bombka_choinkowa_ze_stanu_tennessee_usa_zblizenie.png",
+      "credit": "czerwona-bombka-choinkowa-ze-stanu-tenne",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/christmastreeornament010_preview.png",
+      "credit": "christmastreeornament010-preview",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/christmastreeornament009_preview.png",
+      "credit": "christmastreeornament009-preview",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/christmastreeornament006_preview.png",
+      "credit": "christmastreeornament006-preview",
+      "kind": "seasonal"
+    },
+    {
+      "src": "assets/decor/_-_-_1980--_-.jpg.png",
+      "credit": "1980",
       "kind": "seasonal"
     }
   ]
