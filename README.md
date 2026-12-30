@@ -4,6 +4,10 @@ Live site: https://isneli99.github.io/RandomGeorgianArt/
 
 A static site with one button: press it and you land on a random page from an archive of Georgian art.
 
+## Languages
+Georgian is the default (`index.html`, `suggest/`, `random/`); English is under `en/`.
+Change fixed page text in both HTML files. Wording set by scripts is in `js/i18n.js`.
+
 ## Add another archive
 Add an object to `archives.json`:
 

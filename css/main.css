@@ -1,0 +1,82 @@
+  @font-face {
+    font-family: "Archy EDT";
+    src: url("../fonts/ArchyEDT-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --bg: #331D27;
+    --bone: #e9e2d3;
+    --muted: #a39a89;
+    --pomegranate: #b5362f;
+    --pomegranate-hi: #cf4a42;
+    --display: "Archy EDT", "Noto Sans Georgian", system-ui, sans-serif;
+    --sans: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--bone);
+    font-family: var(--sans);
+    line-height: 1.6;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+  }
+  main { width: 100%; max-width: 42rem; text-align: left; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 11vw, 6rem);
+    line-height: 1.05;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  p { max-width: 34rem; margin: 0 0 2rem; color: var(--muted); font-size: 1.05rem; }
+  button {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--bone);
+    background: var(--pomegranate);
+    border: 0;
+    border-radius: 2px;
+    padding: 1rem 1.75rem;
+    cursor: pointer;
+    min-height: 3.25rem;
+  }
+
+  button:hover:not(:disabled) { background: var(--pomegranate-hi); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+  #status { margin: 1.25rem 0 0; min-height: 1.5rem; font-size: .95rem; color: var(--muted); }
+  #status.error { color: #e8a49f; }
+  footer { margin-top: 3.5rem; font-size: .85rem; color: var(--muted); }
+  footer a { color: var(--bone); }
+  fieldset.archives { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .archives legend { padding: 0; margin: 0 0 .25rem; }
+  .archives ul { list-style: none; margin: 0; padding: 0; }
+  .archives li { display: flex; align-items: flex-start; gap: .7rem; padding: .35rem 0; }
+  .archives .item { min-width: 0; }
+  .archives label.name { display: block; cursor: pointer; color: var(--bone); font-size: .95rem; line-height: 1.4; }
+  .archives .meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; color: var(--muted); font-size: .85rem; }
+  .archives input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; flex: none; accent-color: var(--pomegranate); }
+  .archives input[type="checkbox"]:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+  /* small text-style buttons ("only", "select all"); override the big red button style */
+  button.linkish {
+    font-size: .85rem; font-weight: 400; color: var(--muted); background: none;
+    padding: .4rem .25rem; min-height: 0; border-radius: 0; text-decoration: underline; white-space: nowrap;
+  }
+  button.linkish:hover:not(:disabled), button.linkish:focus-visible { background: none; color: var(--bone); }
+  .archives .visit { color: var(--muted); text-decoration: none; padding: .4rem .25rem; white-space: nowrap; }
+  .archives .visit:hover, .archives .visit:focus-visible { color: var(--bone); text-decoration: underline; }
+  .archive-actions { margin-top: .25rem; }
+  .bookmark { max-width: none; margin: 1.25rem 0 0; font-size: inherit; }
+
+  .lang-switch { display: inline-block; margin: 0 0 1.5rem; padding: .7rem 1.4rem; font-size: 1.1rem; font-weight: 500;
+    color: var(--bone); border: 2px solid var(--bone); border-radius: 2px; text-decoration: none; }
+  a.lang-switch:hover, a.lang-switch:focus-visible { background: var(--bone); color: var(--bg); }
+  .lang-switch:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }

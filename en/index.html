@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Georgian Art</title>
+<meta name="description" content="A service for reaching a random page from an archive of Georgian art.">
+<link rel="alternate" hreflang="ka" href="https://isneli99.github.io/RandomGeorgianArt/">
+<link rel="alternate" hreflang="en" href="https://isneli99.github.io/RandomGeorgianArt/en/">
+<link rel="alternate" hreflang="x-default" href="https://isneli99.github.io/RandomGeorgianArt/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<main>
+  <a class="lang-switch" href="../" hreflang="ka" lang="ka">ქართული</a>
+  <h1 lang="ka">ქართული ხელოვნება</h1>
+  <p>Click this button to land on a random Georgian artist’s page!</p>
+
+  <button id="go" type="button" disabled>Open a random artist</button>
+  <div id="status" role="status" aria-live="polite">Loading archives…</div>
+
+  <section id="artist-of-the-day"></section>
+
+  <noscript><p>This page needs JavaScript to pick a random page.</p></noscript>
+
+  <footer>
+    <fieldset class="archives">
+      <legend>Draw from these archives</legend>
+      <ul id="archive-list"></ul>
+      <div class="archive-actions" id="archive-actions" hidden>
+        <button type="button" class="linkish" id="select-all">Select all</button>
+      </div>
+    </fieldset>
+    <p class="bookmark"><a id="random-link" href="random/">Bookmark this link</a> <span id="random-link-note">to jump straight to a random artist.</span></p>
+    <p class="bookmark"><a href="suggest/">Suggest an artist</a></p>
+  </footer>
+</main>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/picker.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/artist-of-the-day.js" defer></script>
+<script src="../js/decor.js" defer></script>
+</body>
+</html>

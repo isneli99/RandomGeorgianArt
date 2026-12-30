@@ -1,0 +1,23 @@
+  @font-face { font-family: "Archy EDT"; src: url("../fonts/ArchyEDT-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+  :root { --bg: #331D27; --bone: #e9e2d3; --muted: #a39a89; --pomegranate: #b5362f; --pomegranate-hi: #cf4a42;
+    --sans: "Noto Sans Georgian", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--bone); font-family: var(--sans); line-height: 1.6; margin: 0; padding: 3rem 1.25rem; }
+  main { max-width: 34rem; margin: 0 auto; }
+  h1 { font-family: "Archy EDT", var(--sans); font-size: clamp(2.2rem, 8vw, 3.5rem); line-height: 1.1; margin: 0 0 1rem; }
+  p { color: var(--muted); }
+  a { color: var(--bone); }
+  label { display: block; margin: 1.25rem 0 .35rem; }
+  input, textarea { width: 100%; font: inherit; color: var(--bone); background: rgba(255,255,255,.06);
+    border: 1px solid var(--muted); border-radius: 2px; padding: .7rem .8rem; }
+  button { font: 500 1.15rem var(--sans); color: var(--bone); background: var(--pomegranate); border: 0; border-radius: 2px;
+    padding: .85rem 1.6rem; margin-top: 1.5rem; cursor: pointer; }
+  button:hover:not(:disabled) { background: var(--pomegranate-hi); }
+  button:disabled { opacity: .5; }
+  :focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+  .trap { position: absolute; left: -9999px; }
+
+  .lang-switch { display: inline-block; margin: 0 0 1.5rem; padding: .7rem 1.4rem; font-size: 1.1rem; font-weight: 500;
+    color: var(--bone); border: 2px solid var(--bone); border-radius: 2px; text-decoration: none; }
+  a.lang-switch:hover, a.lang-switch:focus-visible { background: var(--bone); color: var(--bg); }
+  .lang-switch:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }

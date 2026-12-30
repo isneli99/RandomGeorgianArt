@@ -34,7 +34,7 @@
   async function init() {
     let data;
     try {
-      const res = await fetch(CONFIG.manifest, { cache: 'no-cache' });
+      const res = await fetch(new URL(CONFIG.manifest, window.RGAI18n.root), { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
       data = await res.json();
     } catch (e) {
@@ -51,7 +51,7 @@
         console.warn(`decor.js: skipping ${it.src}: no matching credit "${it.credit}" in ${CONFIG.manifest}`);
         continue;
       }
-      items.push(it);
+      items.push({ ...it, src: new URL(it.src, window.RGAI18n.root).href });
     }
     if (!items.length) return;
 
@@ -147,7 +147,7 @@
     const details = document.createElement('details');
     details.className = 'decor-credits';
     const summary = document.createElement('summary');
-    window.RGAI18n.set(summary, 'credits');
+    summary.textContent = window.RGAI18n.t('credits');
     const ul = document.createElement('ul');
     for (const id of usedIds) {
       const c = creditsById.get(id);
@@ -156,7 +156,7 @@
       const src = document.createElement('a');
       src.href = c.sourceUrl; src.rel = 'noopener'; src.textContent = `\u201C${c.title}\u201D`;
       const by = document.createElement('span');
-      window.RGAI18n.set(by, 'creditBy', { author: c.author });
+      by.textContent = window.RGAI18n.t('creditBy', { author: c.author });
       li.append(src, by);
       if (c.license) {
         li.append(', ');
@@ -168,7 +168,7 @@
       }
       if (c.note) li.append(` (${c.note})`);
       const total = document.createElement('span');
-      window.RGAI18n.set(total, `images.${count === 1 ? 'one' : 'many'}`, { n: count });
+      total.textContent = window.RGAI18n.t(`images.${count === 1 ? 'one' : 'many'}`, { n: count });
       li.append(total);
       ul.append(li);
     }

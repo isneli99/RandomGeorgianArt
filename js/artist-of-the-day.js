@@ -97,7 +97,7 @@
     if (!section) return;
     let artists;
     try {
-      const res = await fetch('archives.json', { cache: 'no-cache' });
+      const res = await fetch(new URL('archives.json', window.RGAI18n.root), { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
       artists = listArtists(await res.json());
     } catch (e) {
@@ -113,7 +113,7 @@
       shownDay = day;
       const artist = artistForDay(artists, day);
       const heading = document.createElement('h2');
-      window.RGAI18n.set(heading, 'today');
+      heading.textContent = window.RGAI18n.t('today');
       const link = document.createElement('a');
       link.href = artist.url;
       link.rel = 'noopener';

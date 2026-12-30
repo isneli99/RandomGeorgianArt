@@ -1,0 +1,15 @@
+  :root { --bg: #331D27; --bone: #e9e2d3; --muted: #a39a89; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--bone);
+    font-family: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6; display: grid; place-items: center; padding: 2rem 1.25rem;
+  }
+  main { max-width: 34rem; }
+  h1 { font-size: 1.4rem; font-weight: 500; margin: 0 0 .75rem; }
+  p { color: var(--muted); margin: 0 0 1rem; }
+  a { color: var(--bone); }
+  code { background: rgba(255,255,255,.08); padding: .1rem .35rem; border-radius: 3px; }
+  ul { color: var(--muted); padding-left: 1.2rem; }
+  .error h1 { color: #e8a49f; }

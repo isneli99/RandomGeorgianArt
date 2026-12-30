@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggest an artist · Random Georgian Art</title>
+<link rel="alternate" hreflang="ka" href="https://isneli99.github.io/RandomGeorgianArt/suggest/">
+<link rel="alternate" hreflang="en" href="https://isneli99.github.io/RandomGeorgianArt/en/suggest/">
+<link rel="alternate" hreflang="x-default" href="https://isneli99.github.io/RandomGeorgianArt/suggest/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/suggest.css">
+</head>
+<body>
+<main>
+  <a class="lang-switch" href="../../suggest/" hreflang="ka" lang="ka">ქართული</a>
+  <h1>Suggest an artist</h1>
+  <p>Know a Georgian artist you’d like to see here? Let us know! We’ll review each suggestion :)</p>
+
+  <form id="form" action="https://formspree.io/f/mjyrjnjd" method="POST">
+    <label for="artist">Artist’s name</label>
+    <input id="artist" name="artist" required maxlength="120">
+    <label for="url">Link to their page</label>
+    <input id="url" name="page" type="url" required placeholder="https://" maxlength="500">
+    <label for="note">Anything else? (optional)</label>
+    <textarea id="note" name="note" rows="3" maxlength="1000"></textarea>
+    <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="send">Send suggestion</button>
+  </form>
+  <p id="status" role="status"></p>
+  <p><a href="../">← Back to the main page</a></p>
+</main>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/suggest.js"></script>
+</body>
+</html>
